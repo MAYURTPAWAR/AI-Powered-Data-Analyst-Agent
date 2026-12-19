@@ -47,12 +47,14 @@ if question:
         sql_default = "SELECT COUNT(*) AS row_count FROM uploaded_data;"
     elif "average" in q and numeric_cols:
         col = numeric_cols[0]
-        sql_default = f'SELECT AVG("{col}") AS average_{re.sub(r"\\W+", "_", col)} FROM uploaded_data;'
+        safe_alias = re.sub(r"\\W+", "_", col)
+        sql_default = f'SELECT AVG("{col}") AS average_{safe_alias} FROM uploaded_data;'
     elif any(term in q for term in ["top 10", "first 10", "show 10"]):
         sql_default = "SELECT * FROM uploaded_data LIMIT 10;"
     elif "total" in q and numeric_cols:
         col = numeric_cols[0]
-        sql_default = f'SELECT SUM("{col}") AS total_{re.sub(r"\\W+", "_", col)} FROM uploaded_data;'
+        safe_alias = re.sub(r"\\W+", "_", col)
+        sql_default = f'SELECT SUM("{col}") AS total_{safe_alias} FROM uploaded_data;'
 
     if os.getenv("OPENAI_API_KEY"):
         try:
